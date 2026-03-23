@@ -1,0 +1,145 @@
+---
+const bullets = [
+  'A live audit of your current website',
+  'Your biggest conversion gaps, identified',
+  'Transparent pricing and timeline',
+  'A roadmap you can act on — with or without us',
+  'Honest advice, even if the answer is "not yet"',
+];
+---
+
+<section id="booking" class="booking-section">
+  <div class="wrap section-pad">
+    <div class="booking-grid">
+
+      <!-- Left copy -->
+      <div class="booking-left reveal">
+        <p class="booking-eyebrow">No pitch. No pressure.</p>
+        <h2 class="booking-headline">
+          Let's talk about<br>your website.
+        </h2>
+        <p class="booking-sub">
+          A free 30-minute strategy call. We'll look at your current site,
+          your goals, and tell you exactly what we'd do differently — whether
+          you work with us or not.
+        </p>
+      </div>
+
+      <!-- Right card -->
+      <div class="booking-right reveal" style="--delay: 0.14s">
+        <div class="booking-card">
+          <h3 class="card-title">Free strategy call</h3>
+
+          <ul class="bullet-list" role="list">
+            {bullets.map(b => <li>{b}</li>)}
+          </ul>
+
+          <a href="#" class="btn-lime">Book your call →</a>
+          <p class="booking-note">We respond within 24 hours.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .booking-section {
+    background: var(--lime);
+  }
+
+  .booking-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 9vw, 112px);
+    align-items: center;
+  }
+
+  /* Left */
+  .booking-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: rgba(13, 13, 13, 0.52);
+    margin-bottom: 20px;
+  }
+
+  .booking-headline {
+    font-family: var(--serif);
+    font-size: clamp(36px, 5.5vw, 76px);
+    line-height: 1.04;
+    letter-spacing: -0.024em;
+    color: var(--ink);
+    margin-bottom: 22px;
+  }
+
+  .booking-sub {
+    font-size: clamp(15px, 1.4vw, 18px);
+    color: rgba(13, 13, 13, 0.6);
+    line-height: 1.68;
+    font-weight: 300;
+  }
+
+  /* Card */
+  .booking-card {
+    background: var(--ink);
+    color: var(--bg);
+    padding: clamp(30px, 4vw, 52px);
+    border-radius: 6px;
+  }
+
+  .card-title {
+    font-family: var(--serif);
+    font-size: clamp(20px, 2.2vw, 28px);
+    margin-bottom: 28px;
+    font-weight: 400;
+  }
+
+  /* Bullets */
+  .bullet-list {
+    margin-bottom: 32px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bullet-list li {
+    font-size: 13.5px;
+    color: rgba(247, 245, 240, 0.72);
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  .bullet-list li:last-child { border-bottom: none; }
+
+  .bullet-list li::before {
+    content: '→';
+    color: var(--lime);
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-size: 13px;
+  }
+
+  .btn-lime { margin-bottom: 12px; }
+
+  .booking-note {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--muted);
+    text-align: center;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+  }
+
+  /* Stagger */
+  .reveal { transition-delay: var(--delay, 0s); }
+
+  @media (max-width: 768px) {
+    .booking-grid { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,229 @@
+---
+---
+<section id="hero" aria-label="Hero">
+  <div class="hero-content wrap">
+
+    <!-- Social proof strip -->
+    <div class="proof-strip anim-strip" role="status" aria-label="Social proof from 12 brands">
+      <div class="proof-avatars" aria-hidden="true">
+        <span class="av av-1">OL</span>
+        <span class="av av-2">MT</span>
+        <span class="av av-3">MK</span>
+      </div>
+      <span class="proof-stars" aria-label="Five stars">★★★★★</span>
+      <span class="proof-label">12 brands grew their conversions with us</span>
+    </div>
+
+    <!-- Headline -->
+    <h1 class="hero-headline anim-headline" aria-label="Your website's favorite website.">
+      <span class="line">Your website's</span>
+      <span class="line line-indent">favorite</span>
+      <span class="line"><mark class="lime-mark">website.</mark></span>
+    </h1>
+
+    <!-- Sub row -->
+    <div class="hero-sub-row anim-sub">
+      <p class="hero-sub">
+        We build websites with purpose — engineered from the ground up to
+        turn visitors into customers. Beautiful isn't enough. It has to work.
+      </p>
+      <div class="hero-ctas">
+        <a href="#booking" class="btn-dark">Book a free strategy call →</a>
+        <a href="#work" class="btn-ghost">See our work ↓</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Metrics bar -->
+  <div class="metrics-bar anim-metrics wrap" role="list" aria-label="Studio metrics">
+    <div class="metric" role="listitem">
+      <span class="metric-val">3×</span>
+      <span class="metric-lbl">Average conversion lift</span>
+    </div>
+    <div class="metric" role="listitem">
+      <span class="metric-val">48h</span>
+      <span class="metric-lbl">Prototype turnaround</span>
+    </div>
+    <div class="metric" role="listitem">
+      <span class="metric-val">100%</span>
+      <span class="metric-lbl">Purpose-built, never templated</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  #hero {
+    min-height: 100svh;
+    padding-top: 68px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .hero-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: clamp(48px, 7vw, 96px);
+    padding-bottom: clamp(40px, 5vw, 72px);
+    gap: clamp(32px, 4vw, 52px);
+  }
+
+  /* ── Social proof strip ── */
+  .proof-strip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .proof-avatars {
+    display: flex;
+  }
+
+  .av {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 500;
+    font-family: var(--sans);
+    margin-left: -9px;
+  }
+
+  .av:first-child { margin-left: 0; }
+  .av-1 { background: #d4c5b0; color: #5a4a35; }
+  .av-2 { background: #b8d4c8; color: #2a4a3e; }
+  .av-3 { background: #c8c4d4; color: #3a3558; }
+
+  .proof-stars {
+    color: var(--lime);
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    filter: drop-shadow(0 0 4px rgba(200, 255, 0, 0.5));
+  }
+
+  .proof-label {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  /* ── Headline ── */
+  .hero-headline {
+    font-family: var(--serif);
+    font-size: clamp(54px, 9.2vw, 142px);
+    line-height: 0.96;
+    letter-spacing: -0.025em;
+    margin: 0;
+  }
+
+  .line {
+    display: block;
+  }
+
+  .line-indent {
+    padding-left: clamp(48px, 7vw, 120px);
+  }
+
+  .lime-mark {
+    background: var(--lime);
+    color: var(--ink);
+    padding: 0 10px 6px;
+    display: inline;
+    /* prevents background from being "text highlight" */
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  /* ── Sub row ── */
+  .hero-sub-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: clamp(24px, 4vw, 64px);
+  }
+
+  .hero-sub {
+    max-width: 440px;
+    font-size: clamp(15px, 1.45vw, 19px);
+    font-weight: 300;
+    line-height: 1.68;
+    color: #3e3e36;
+  }
+
+  .hero-ctas {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  /* ── Metrics bar ── */
+  .metrics-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--border);
+  }
+
+  .metric {
+    padding: clamp(20px, 2.5vw, 30px) clamp(24px, 3.5vw, 48px);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    border-right: 1px solid var(--border);
+  }
+
+  .metric:first-child { padding-left: 0; }
+  .metric:last-child  { border-right: none; }
+
+  .metric-val {
+    font-family: var(--serif);
+    font-size: clamp(34px, 4.5vw, 60px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .metric-lbl {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 300;
+  }
+
+  /* ── Load animations ── */
+  .anim-strip   { animation: fadeUp 0.65s cubic-bezier(0.22,1,0.36,1) both; animation-delay: 0.10s; }
+  .anim-headline{ animation: fadeUp 0.72s cubic-bezier(0.22,1,0.36,1) both; animation-delay: 0.25s; }
+  .anim-sub     { animation: fadeUp 0.65s cubic-bezier(0.22,1,0.36,1) both; animation-delay: 0.44s; }
+  .anim-metrics { animation: fadeUp 0.60s cubic-bezier(0.22,1,0.36,1) both; animation-delay: 0.60s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0);    }
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 768px) {
+    .hero-sub-row {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .hero-ctas {
+      align-items: flex-start;
+    }
+
+    .line-indent { padding-left: clamp(24px, 5vw, 56px); }
+
+    .metric { padding: 18px 16px; }
+    .metric:first-child { padding-left: 0; }
+  }
+</style>

@@ -1,0 +1,177 @@
+---
+---
+<nav id="nav" aria-label="Main navigation">
+  <a href="/" class="nav-logo" aria-label="Outline Studio — home">
+    Outline<sup>studio</sup>
+  </a>
+
+  <ul class="nav-links" role="list">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+
+  <a href="#booking" class="btn-dark nav-cta">Book a free call →</a>
+
+  <!-- Mobile menu toggle -->
+  <button class="nav-burger" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile drawer -->
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <button class="mobile-close" aria-label="Close menu">✕</button>
+  <ul role="list">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#booking" class="btn-dark">Book a free call →</a></li>
+  </ul>
+</div>
+
+<style>
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 200;
+    height: 68px;
+    padding-inline: clamp(24px, 5.5vw, 88px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    transition: background 0.35s, backdrop-filter 0.35s, border-color 0.35s;
+    border-bottom: 1px solid transparent;
+  }
+
+  nav.scrolled {
+    background: rgba(247, 245, 240, 0.86);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-color: var(--border);
+  }
+
+  /* Logo */
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 21px;
+    text-decoration: none;
+    color: var(--ink);
+    display: flex;
+    align-items: flex-start;
+    gap: 3px;
+    flex-shrink: 0;
+  }
+
+  .nav-logo sup {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 300;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    margin-top: 5px;
+  }
+
+  /* Links */
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    margin-left: auto;
+  }
+
+  .nav-links a {
+    font-size: 13.5px;
+    font-weight: 400;
+    color: var(--ink);
+    text-decoration: none;
+    opacity: 0.65;
+    transition: opacity 0.18s;
+    letter-spacing: 0.01em;
+  }
+
+  .nav-links a:hover { opacity: 1; }
+
+  .nav-cta {
+    font-size: 13.5px;
+    padding: 10px 20px;
+  }
+
+  /* Mobile burger */
+  .nav-burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: none;
+    padding: 4px;
+  }
+
+  .nav-burger span {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background: var(--ink);
+    transition: transform 0.25s;
+  }
+
+  /* Mobile drawer */
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: 300;
+    padding: 40px clamp(24px, 6vw, 48px);
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s var(--ease-out);
+  }
+
+  .mobile-menu.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .mobile-close {
+    align-self: flex-end;
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: none;
+    color: var(--ink);
+    margin-bottom: 48px;
+    opacity: 0.5;
+  }
+
+  .mobile-menu ul {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .mobile-menu a {
+    font-family: var(--serif);
+    font-size: 36px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .mobile-menu .btn-dark {
+    font-family: var(--sans);
+    font-size: 15px;
+    align-self: flex-start;
+    margin-top: 8px;
+  }
+
+  @media (max-width: 768px) {
+    .nav-links, .nav-cta { display: none; }
+    .nav-burger { display: flex; }
+  }
+</style>

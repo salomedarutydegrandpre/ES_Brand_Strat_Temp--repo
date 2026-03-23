@@ -1,0 +1,144 @@
+---
+const services = [
+  {
+    num: '01',
+    name: ['Brand & ', 'Identity'],
+    italic: 'Identity',
+    desc: 'Logo, typography, color, voice — built to hold across every touchpoint, campaign, and channel.',
+    tags: ['Logo', 'Guidelines', 'Copywriting'],
+  },
+  {
+    num: '02',
+    name: ['Web ', 'Design'],
+    italic: 'Design',
+    desc: 'Editorial, conversion-focused layouts. No templates. No guesswork. Every layout earns its place.',
+    tags: ['UX/UI', 'Figma', 'Prototyping'],
+  },
+  {
+    num: '03',
+    name: ['Web ', 'Development'],
+    italic: 'Development',
+    desc: 'Pixel-perfect builds that are fast, accessible, and production-ready. We don\'t cut corners.',
+    tags: ['HTML/CSS', 'React', 'Webflow'],
+  },
+  {
+    num: '04',
+    name: ['Conversion ', 'Strategy'],
+    italic: 'Strategy',
+    desc: 'CRO audits, copy strategy, funnel architecture. The why behind every design decision.',
+    tags: ['CRO', 'Analytics', 'A/B Testing'],
+  },
+];
+---
+
+<section id="services" class="services-section">
+  <div class="wrap section-pad">
+    <p class="eyebrow reveal">What we do</p>
+
+    <div class="services-list" role="list">
+      {services.map((s, i) => (
+        <div class="service-row reveal" role="listitem" style={`--delay: ${i * 0.08}s`}>
+          <span class="svc-num">{s.num}</span>
+
+          <h3 class="svc-name">
+            {s.name[0]}<em>{s.italic}</em>
+          </h3>
+
+          <div class="svc-meta">
+            <p class="svc-desc">{s.desc}</p>
+            <div class="svc-tags">
+              {s.tags.map(t => <span class="tag">{t}</span>)}
+            </div>
+          </div>
+
+          <span class="svc-arrow" aria-hidden="true">↗</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .services-section {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+  }
+
+  .eyebrow { margin-bottom: 56px; }
+
+  .service-row {
+    display: grid;
+    grid-template-columns: 52px 1fr auto 28px;
+    align-items: center;
+    gap: 32px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: default;
+    transition: padding-left 0.3s var(--ease-out), transition-delay var(--delay, 0s);
+    transition-delay: var(--delay, 0s);
+  }
+
+  .service-row:first-child { border-top: 1px solid var(--border); }
+
+  .service-row:hover { padding-left: 10px; }
+
+  .svc-num {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .svc-name {
+    font-family: var(--serif);
+    font-size: clamp(22px, 3.2vw, 42px);
+    line-height: 1.1;
+    font-weight: 400;
+  }
+
+  .svc-name em {
+    font-style: italic;
+  }
+
+  /* Meta: description + tags */
+  .svc-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    max-width: 320px;
+    text-align: right;
+  }
+
+  .svc-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.55;
+    font-weight: 300;
+  }
+
+  .svc-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  /* Arrow */
+  .svc-arrow {
+    font-size: 20px;
+    color: var(--ink);
+    transition: transform 0.25s var(--ease-out);
+    flex-shrink: 0;
+  }
+
+  .service-row:hover .svc-arrow { transform: translate(4px, -4px); }
+
+  @media (max-width: 768px) {
+    .service-row {
+      grid-template-columns: 40px 1fr 24px;
+      gap: 16px;
+    }
+    .svc-meta { display: none; }
+  }
+</style>

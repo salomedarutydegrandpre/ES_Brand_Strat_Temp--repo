@@ -1,0 +1,183 @@
+---
+const year = new Date().getFullYear();
+
+const cols = [
+  {
+    title: 'Work',
+    links: [
+      { label: 'Case Studies', href: '#work'     },
+      { label: 'Services',     href: '#services'  },
+      { label: 'Process',      href: '#process'   },
+    ],
+  },
+  {
+    title: 'Studio',
+    links: [
+      { label: 'About',         href: '#about'        },
+      { label: 'Testimonials',  href: '#testimonials' },
+      { label: 'FAQ',           href: '#faq'          },
+    ],
+  },
+  {
+    title: 'Contact',
+    links: [
+      { label: 'Book a call',           href: '#booking'                    },
+      { label: 'hello@outlinestudio.co', href: 'mailto:hello@outlinestudio.co' },
+      { label: 'Instagram',             href: '#'                           },
+      { label: 'LinkedIn',              href: '#'                           },
+    ],
+  },
+];
+---
+
+<footer>
+  <div class="footer-top wrap">
+
+    <!-- Brand column -->
+    <div class="footer-brand">
+      <a href="/" class="footer-logo" aria-label="Outline Studio">
+        Outline<sup>studio</sup>
+      </a>
+      <p class="footer-brand-desc">
+        A boutique web studio building purpose-driven websites for startups
+        and lifestyle brands. We design to convert.
+      </p>
+    </div>
+
+    <!-- Link columns -->
+    {cols.map(col => (
+      <div class="footer-col">
+        <p class="footer-col-title">{col.title}</p>
+        <ul role="list">
+          {col.links.map(l => (
+            <li><a href={l.href}>{l.label}</a></li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+
+  <div class="footer-bottom wrap">
+    <p class="footer-copy">© {year} Outline Studio. All rights reserved.</p>
+    <p class="footer-tag">
+      <span class="footer-dot" aria-hidden="true"></span>
+      Your website's favorite website.
+    </p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    background: var(--dark);
+    color: var(--bg);
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 48px;
+    padding-block: clamp(60px, 8vw, 96px);
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  /* Logo */
+  .footer-logo {
+    font-family: var(--serif);
+    font-size: 22px;
+    text-decoration: none;
+    color: var(--bg);
+    display: flex;
+    align-items: flex-start;
+    gap: 3px;
+    margin-bottom: 14px;
+  }
+
+  .footer-logo sup {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 300;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    margin-top: 4px;
+  }
+
+  .footer-brand-desc {
+    font-size: 13px;
+    color: rgba(247, 245, 240, 0.4);
+    line-height: 1.68;
+    max-width: 240px;
+    font-weight: 300;
+  }
+
+  /* Columns */
+  .footer-col-title {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.13em;
+    color: var(--muted);
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+
+  .footer-col ul {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .footer-col a {
+    font-size: 13.5px;
+    color: rgba(247, 245, 240, 0.55);
+    text-decoration: none;
+    transition: color 0.18s;
+    font-weight: 300;
+  }
+
+  .footer-col a:hover { color: var(--bg); }
+
+  /* Bottom bar */
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 22px;
+    gap: 16px;
+  }
+
+  .footer-copy {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: rgba(247, 245, 240, 0.3);
+    font-weight: 300;
+  }
+
+  .footer-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: rgba(247, 245, 240, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 300;
+  }
+
+  .footer-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--lime);
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 768px) {
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .footer-brand { grid-column: 1 / -1; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
+  }
+
+  @media (max-width: 480px) {
+    .footer-top { grid-template-columns: 1fr; }
+  }
+</style>

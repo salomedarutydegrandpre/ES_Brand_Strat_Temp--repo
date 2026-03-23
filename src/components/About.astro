@@ -1,0 +1,126 @@
+---
+const stats = [
+  { num: '3×',   label: 'Average conversion lift'  },
+  { num: '48h',  label: 'Prototype turnaround'      },
+  { num: '12+',  label: 'Brands grown'              },
+  { num: '218%', label: 'Best revenue lift'         },
+];
+---
+
+<section id="about" class="about-section">
+  <div class="wrap section-pad about-grid">
+
+    <!-- Left: headline -->
+    <div class="about-left reveal">
+      <h2 class="about-headline">
+        Beautiful isn't<br>
+        <em>enough.</em><br>
+        It has to work.
+      </h2>
+    </div>
+
+    <!-- Right: body + stats -->
+    <div class="about-right">
+      <div class="about-body reveal" style="--delay: 0.12s">
+        <p>
+          Most agencies stop at pretty. We start there and go further — every pixel,
+          every interaction, every word on your site is engineered to turn visitors
+          into customers.
+        </p>
+        <p>
+          We work with startups who need to move fast and lifestyle brands who need
+          to move beautifully. Sometimes both at once.
+        </p>
+      </div>
+
+      <div class="stats-grid">
+        {stats.map((s, i) => (
+          <div class="stat-card reveal" style={`--delay: ${0.08 + i * 0.1}s`}>
+            <span class="stat-num">{s.num}</span>
+            <span class="stat-lbl">{s.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .about-section {
+    background: var(--dark);
+    color: var(--bg);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(48px, 9vw, 128px);
+    align-items: start;
+  }
+
+  /* Headline */
+  .about-headline {
+    font-family: var(--serif);
+    font-size: clamp(38px, 5.5vw, 80px);
+    line-height: 1.05;
+    letter-spacing: -0.022em;
+  }
+
+  .about-headline em {
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  /* Body */
+  .about-body p {
+    font-size: clamp(15px, 1.35vw, 17.5px);
+    color: rgba(247, 245, 240, 0.65);
+    line-height: 1.72;
+    margin-bottom: 22px;
+  }
+
+  .about-body p:last-child { margin-bottom: 0; }
+
+  /* Stats */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 40px;
+  }
+
+  .stat-card {
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--border-dark);
+    padding: clamp(20px, 2.5vw, 30px);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .stat-num {
+    font-family: var(--serif);
+    font-size: clamp(38px, 4.5vw, 56px);
+    line-height: 1;
+    color: var(--lime);
+    letter-spacing: -0.02em;
+  }
+
+  .stat-lbl {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 300;
+  }
+
+  /* Stagger */
+  .reveal { transition-delay: var(--delay, 0s); }
+
+  @media (max-width: 768px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>

@@ -1,0 +1,71 @@
+---
+const items = [
+  'Purpose-driven design',
+  'Conversion-first strategy',
+  'Startups & lifestyle brands',
+  'Websites that work harder',
+  'Built to convert',
+  'Free strategy call',
+];
+---
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    {[0, 1].map(() => (
+      <div class="ticker-row">
+        {items.map((text) => (
+          <>
+            <span class="ticker-text">{text}</span>
+            <span class="ticker-dot" aria-hidden="true"></span>
+          </>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .ticker {
+    background: var(--dark);
+    overflow: hidden;
+    padding-block: 17px;
+    border-top: 1px solid rgba(255,255,255,0.04);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    animation: ticker 30s linear infinite;
+  }
+
+  .ticker-row {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .ticker-text {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(247, 245, 240, 0.55);
+    letter-spacing: 0.06em;
+    padding-inline: 28px;
+    white-space: nowrap;
+  }
+
+  .ticker-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--lime);
+    flex-shrink: 0;
+    opacity: 0.85;
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+</style>
